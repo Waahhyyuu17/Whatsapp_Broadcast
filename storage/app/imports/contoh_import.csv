@@ -1,0 +1,4 @@
+nama,no_hp,nomor_rm,alamat,poli,dokter,tanggal_kunjungan,jam_kunjungan,diagnosa,grup
+Budi Santoso,08123456001,RM-2024-001,"Jl. Sudirman No.10, Jakarta",Poli Umum,dr. Andi Wijaya,2024-08-15,09:00,Pemeriksaan Rutin,Pasien BPJS
+Siti Rahmawati,08123456002,RM-2024-002,"Jl. Gatot Subroto No.5, Bandung",Poli Gigi,drg. Maya Sari,2024-08-15,10:00,Perawatan Gigi,Pasien BPJS
+Ahmad Fadilah,08123456003,RM-2024-003,"Jl. Asia Afrika No.12, Surabaya",Poli Anak,dr. Rini Susanti,2024-08-17,08:30,Imunisasi,Pasien Umum
