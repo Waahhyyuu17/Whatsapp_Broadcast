@@ -12,6 +12,15 @@
 # Data pasien nyata jangan pernah masuk repository
 *.xlsx
 *.xls
+
+# Dokumen bisnis (company profile dll), bukan bagian dari source code
+*.pdf
+*.pptx
+*.ppt
+
+# File cadangan/duplikat lokal
+BACKUP_*
+*- Copy.*
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml

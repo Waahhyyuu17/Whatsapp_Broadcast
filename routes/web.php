@@ -10,15 +10,18 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 // Kontak
+Route::delete('contacts-destroy-all', [ContactController::class, 'destroyAll'])->name('contacts.destroyAll');
 Route::resource('contacts', ContactController::class);
 Route::get('contacts-import', [ContactController::class, 'importForm'])->name('contacts.import.form');
 Route::post('contacts-import', [ContactController::class, 'import'])->name('contacts.import');
 
 // Template Pesan
+Route::delete('templates-destroy-all', [TemplateController::class, 'destroyAll'])->name('templates.destroyAll');
 Route::resource('templates', TemplateController::class);
 Route::post('templates/{template}/preview', [TemplateController::class, 'preview'])->name('templates.preview');
 
 // Campaign
+Route::delete('campaigns-destroy-all', [CampaignController::class, 'destroyAll'])->name('campaigns.destroyAll');
 Route::resource('campaigns', CampaignController::class);
 Route::post('campaigns/{campaign}/start', [CampaignController::class, 'start'])->name('campaigns.start');
 Route::post('campaigns/{campaign}/pause', [CampaignController::class, 'pause'])->name('campaigns.pause');

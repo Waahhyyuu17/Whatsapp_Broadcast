@@ -4,10 +4,21 @@
 @section('content')
 <div class="flex justify-between items-center mb-6">
     <p class="text-navy-500 text-sm">Buat template pesan dengan placeholder <code class="bg-navy-50 px-1 rounded">@{{nama}}</code>, <code class="bg-navy-50 px-1 rounded">@{{nomor_rm}}</code>, dan lainnya.</p>
-    <a href="{{ route('templates.create') }}"
-       class="bg-gold-500 text-navy-950 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gold-400 transition">
-        Buat Template
-    </a>
+    <div class="flex gap-2">
+        @if($templates->total() > 0)
+        <form action="{{ route('templates.destroyAll') }}" method="POST"
+              onsubmit="return confirm('Hapus SEMUA template? Campaign yang memakai template ini akan ikut terhapus. Tindakan ini tidak bisa dibatalkan.')">
+            @csrf @method('DELETE')
+            <button class="bg-white border border-red-200 text-red-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-50 transition">
+                Hapus Semua
+            </button>
+        </form>
+        @endif
+        <a href="{{ route('templates.create') }}"
+           class="bg-gold-500 text-navy-950 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gold-400 transition">
+            Buat Template
+        </a>
+    </div>
 </div>
 
 <div class="grid gap-4">

@@ -33,15 +33,8 @@
 <div class="bg-white rounded-xl shadow-sm border border-navy-100 p-6 mb-6">
     <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-            <h2 class="font-display text-xl font-semibold text-navy-900 flex items-center gap-2">
+            <h2 class="font-display text-xl font-semibold text-navy-900">
                 {{ $campaign->name }}
-                <span x-show="polling" x-cloak class="inline-flex items-center gap-1.5 text-xs font-medium text-gold-700 bg-gold-50 border border-gold-200 rounded-full px-2 py-0.5">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
-                    </span>
-                    Live
-                </span>
             </h2>
             <div class="flex items-center gap-4 mt-2 text-sm text-navy-500">
                 <span>Template: {{ $campaign->template->name ?? '-' }}</span>
@@ -62,7 +55,7 @@
                 </form>
             @endif
 
-            @if($campaign->status === 'running')
+            @if(in_array($campaign->status, ['running', 'queued']))
                 <form action="{{ route('campaigns.pause', $campaign) }}" method="POST" class="inline">
                     @csrf
                     <button class="bg-white border border-navy-200 text-navy-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-50 transition">

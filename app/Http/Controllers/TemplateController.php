@@ -74,6 +74,18 @@ class TemplateController extends Controller
     }
 
     /**
+     * Hapus semua template sekaligus (campaign yang memakainya ikut terhapus)
+     */
+    public function destroyAll()
+    {
+        $count = MessageTemplate::count();
+        MessageTemplate::query()->delete();
+
+        return redirect()->route('templates.index')
+            ->with('success', "{$count} template berhasil dihapus semua!");
+    }
+
+    /**
      * Preview template dengan data sampel
      */
     public function preview(Request $request, MessageTemplate $template)

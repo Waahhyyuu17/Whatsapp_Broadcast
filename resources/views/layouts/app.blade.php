@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'WA Blast') }} - @yield('title', 'Dashboard')</title>
 
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,8 +77,8 @@
         <div class="px-4 py-3 flex items-center gap-3 border-b border-white/10">
             <img src="{{ asset('images/logo.png') }}" alt="RS Kartika Husada Setu" class="w-20 h-20 object-contain flex-shrink-0">
             <span class="flex flex-col justify-center items-start leading-tight text-left" x-show="sidebarOpen" x-cloak>
-                <span class="font-display font-semibold text-base text-gold-200">WhatsApp</span>
-                <span class="font-display font-semibold text-base text-gold-200">Broadcast</span>
+                <span class="font-display font-semibold text-lg text-gold-200">WhatsApp</span>
+                <span class="font-display font-semibold text-lg text-gold-200">Broadcast</span>
             </span>
         </div>
 
@@ -188,7 +191,7 @@
         </main>
 
         <footer class="px-6 py-4 border-t border-navy-100 text-center text-xs text-navy-400 bg-white">
-            &copy; 2026 Wahyu Ardiansyah, S.Kom. Dirancang dan dikembangkan secara mandiri dengan PHP dan secangkir kopi.
+            &copy; 2026 Wahyu Ardiansyah. Dirancang dan dikembangkan secara mandiri dengan PHP dan secangkir kopi.
         </footer>
     </div>
 </div>

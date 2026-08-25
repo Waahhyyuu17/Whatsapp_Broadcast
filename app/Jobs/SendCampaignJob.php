@@ -28,7 +28,7 @@ class SendCampaignJob implements ShouldQueue
     {
         $campaign = Campaign::with('template')->find($this->campaignId);
 
-        if (!$campaign || $campaign->status === 'completed') {
+        if (!$campaign || in_array($campaign->status, ['completed', 'paused'], true)) {
             return;
         }
 

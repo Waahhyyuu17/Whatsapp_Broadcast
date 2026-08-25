@@ -4,10 +4,21 @@
 @section('content')
 <div class="flex justify-between items-center mb-6">
     <p class="text-navy-500 text-sm">Kelola campaign broadcast WhatsApp Anda.</p>
-    <a href="{{ route('campaigns.create') }}"
-       class="bg-gold-500 text-navy-950 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gold-400 transition">
-        Buat Campaign
-    </a>
+    <div class="flex gap-2">
+        @if($campaigns->total() > 0)
+        <form action="{{ route('campaigns.destroyAll') }}" method="POST"
+              onsubmit="return confirm('Hapus SEMUA campaign? Campaign yang sedang berjalan/antrian akan dilewati. Tindakan ini tidak bisa dibatalkan.')">
+            @csrf @method('DELETE')
+            <button class="bg-white border border-red-200 text-red-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-50 transition">
+                Hapus Semua
+            </button>
+        </form>
+        @endif
+        <a href="{{ route('campaigns.create') }}"
+           class="bg-gold-500 text-navy-950 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gold-400 transition">
+            Buat Campaign
+        </a>
+    </div>
 </div>
 
 <div class="bg-white rounded-xl shadow-sm border border-navy-100 overflow-hidden">
@@ -60,7 +71,13 @@
                         </span>
                     </td>
                     <td class="px-4 py-3 text-center text-navy-400 text-xs whitespace-nowrap">{{ $campaign->created_at->format('d/m/Y H:i') }}</td>
-                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <td class="px-4 py-3 text-right whitespace-nowrap space-x-3">
+                        @if(in_array($campaign->status, ['running', 'queued']))
+                            <form action="{{ route('campaigns.pause', $campaign) }}" method="POST" class="inline">
+                                @csrf
+                                <button class="text-navy-600 hover:text-gold-600 font-medium">Pause</button>
+                            </form>
+                        @endif
                         <a href="{{ route('campaigns.show', $campaign) }}" class="text-navy-600 hover:text-gold-600 font-medium">Detail</a>
                     </td>
                 </tr>

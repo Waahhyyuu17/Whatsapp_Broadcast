@@ -20,6 +20,15 @@
     </form>
 
     <div class="flex gap-2">
+        @if($contacts->total() > 0)
+        <form action="{{ route('contacts.destroyAll') }}" method="POST"
+              onsubmit="return confirm('Hapus SEMUA kontak? Tindakan ini tidak bisa dibatalkan.')">
+            @csrf @method('DELETE')
+            <button class="bg-white border border-red-200 text-red-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-50 transition">
+                Hapus Semua
+            </button>
+        </form>
+        @endif
         <a href="{{ route('contacts.import.form') }}"
            class="bg-white border border-navy-200 text-navy-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-50 transition">
             Import Excel / CSV

@@ -162,8 +162,8 @@ class CampaignController extends Controller
      */
     public function pause(Campaign $campaign)
     {
-        if ($campaign->status !== 'running') {
-            return back()->with('error', 'Hanya campaign yang sedang berjalan bisa di-pause.');
+        if (!in_array($campaign->status, ['running', 'queued'], true)) {
+            return back()->with('error', 'Hanya campaign yang sedang berjalan atau menunggu antrian yang bisa di-pause.');
         }
 
         $campaign->update(['status' => 'paused']);
@@ -227,5 +227,26 @@ class CampaignController extends Controller
 
         return redirect()->route('campaigns.index')
             ->with('success', 'Campaign berhasil dihapus!');
+    }
+
+    /**
+     * Hapus semua campaign sekaligus (yang sedang berjalan/antrian dilewati demi keamanan)
+     */
+    public function destroyAll()
+    {
+        $deletable = Campaign::whereNotIn('status', ['running', 'queued'])->get();
+        $skipped   = Campaign::whereIn('status', ['running', 'queued'])->count();
+
+        foreach ($deletable as $campaign) {
+            $campaign->messages()->delete();
+            $campaign->delete();
+        }
+
+        $message = "{$deletable->count()} campaign berhasil dihapus semua!";
+        if ($skipped > 0) {
+            $message .= " {$skipped} campaign yang sedang berjalan/antrian dilewati, pause atau tunggu selesai dulu.";
+        }
+
+        return redirect()->route('campaigns.index')->with('success', $message);
     }
 }

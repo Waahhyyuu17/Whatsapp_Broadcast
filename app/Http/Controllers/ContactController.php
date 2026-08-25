@@ -93,6 +93,18 @@ class ContactController extends Controller
     }
 
     /**
+     * Hapus semua kontak sekaligus
+     */
+    public function destroyAll()
+    {
+        $count = Contact::count();
+        Contact::query()->delete();
+
+        return redirect()->route('contacts.index')
+            ->with('success', "{$count} kontak berhasil dihapus semua!");
+    }
+
+    /**
      * Import kontak dari file Excel/CSV
      */
     public function importForm()
